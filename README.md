@@ -5,7 +5,7 @@ Repositorio de prácticas del curso **Ingeniería de Software II**.
 
 [![CI](https://github.com/MarioSoler21/isw2-practicas/actions/workflows/ci.yml/badge.svg)](https://github.com/MarioSoler21/isw2-practicas/actions/workflows/ci.yml)
 
-🔑 Token de propiedad: `LEARN-CAP-BFCEDD08`
+🔑 Token de propiedad: `LEARN-CAP-8FCEDD08`
 
 🌐 App en línea: https://mariosoler21.github.io/isw2-practicas/
 
