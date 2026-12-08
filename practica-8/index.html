@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de consulta · ISW2 Práctica 8</title>
+  <style>
+    :root { --bg: #f5f7fb; --card: #fff; --ink: #1f2937; --muted: #6b7280; --accent: #2563eb; --line: #e5e7eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    main { max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    p.sub { color: var(--muted); margin: 0 0 24px; }
+    form, .resultado { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 6px; }
+    label:first-child { margin-top: 0; }
+    input, select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 1rem; }
+    .check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+    .check input { width: auto; }
+    button { margin-top: 18px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .resultado { margin-top: 16px; }
+    .fila { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+    .fila.total { border: 0; font-size: 1.25rem; font-weight: 700; padding-top: 12px; }
+    .error { color: #b91c1c; }
+    footer { color: var(--muted); font-size: .8rem; text-align: center; margin: 24px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Calculadora de consulta</h1>
+    <p class="sub">Ingeniería de Software II · Práctica 8 · Mario Soler</p>
+
+    <form id="form">
+      <label for="edad">Edad del paciente</label>
+      <input id="edad" type="number" min="0" max="120" value="30" required>
+
+      <label for="tipo">Tipo de consulta</label>
+      <select id="tipo">
+        <option value="general">General (L 500)</option>
+        <option value="especialista">Especialista (L 800)</option>
+        <option value="emergencia">Emergencia (L 1,200)</option>
+      </select>
+
+      <label for="seguro">Seguro médico</label>
+      <select id="seguro">
+        <option value="ninguno">Sin seguro</option>
+        <option value="A">Seguro A (50%)</option>
+        <option value="B">Seguro B (25%)</option>
+      </select>
+
+      <label for="examenes">Exámenes (L 150 c/u)</label>
+      <input id="examenes" type="number" min="0" max="50" value="0">
+
+      <label class="check"><input id="isv" type="checkbox"> Incluir ISV (15%)</label>
+
+      <button type="submit">Calcular</button>
+    </form>
+
+    <section class="resultado" id="resultado" aria-live="polite"></section>
+
+    <footer>Desplegado con GitHub Actions → GitHub Pages</footer>
+  </main>
+
+  <script src="consulta.js"></script>
+  <script>
+    const lempiras = (n) => 'L ' + n.toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const $ = (id) => document.getElementById(id);
+
+    function calcular(event) {
+      if (event) event.preventDefault();
+      try {
+        const r = Consulta.calcularConsulta({
+          edad: Number($('edad').value),
+          tipoConsulta: $('tipo').value,
+          tipoSeguro: $('seguro').value,
+          cantidadExamenes: Number($('examenes').value),
+          incluirISV: $('isv').checked,
+        });
+        $('resultado').innerHTML =
+          '<div class="fila"><span>Tarifa</span><span>' + lempiras(r.tarifa) + '</span></div>' +
+          '<div class="fila"><span>Descuentos</span><span>− ' + lempiras(r.descuentos) + '</span></div>' +
+          '<div class="fila"><span>Exámenes</span><span>' + lempiras(r.examenes) + '</span></div>' +
+          '<div class="fila"><span>ISV</span><span>' + lempiras(r.isv) + '</span></div>' +
+          '<div class="fila total"><span>Total</span><span>' + lempiras(r.total) + '</span></div>';
+      } catch (e) {
+        $('resultado').innerHTML = '<p class="error">' + e.message + '</p>';
+      }
+    }
+
+    $('form').addEventListener('submit', calcular);
+    calcular();
+  </script>
+</body>
+</html>
