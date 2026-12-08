@@ -1,7 +1,13 @@
 # isw2-practicas
 
-**Mario Soler** · Ingeniería en Computación · UNITEC
+**Mario Soler** · Ingeniería en Computación · UNITEC  
 Repositorio de prácticas del curso **Ingeniería de Software II**.
+
+[![CI](https://github.com/MarioSoler21/isw2-practicas/actions/workflows/ci.yml/badge.svg)](https://github.com/MarioSoler21/isw2-practicas/actions/workflows/ci.yml)
+
+🔑 Token de propiedad: `LEARN-CAP-BFCEDD08`
+
+🌐 App en línea: https://mariosoler21.github.io/isw2-practicas/
 
 ## Índice
 
@@ -12,5 +18,5 @@ Repositorio de prácticas del curso **Ingeniería de Software II**.
 - [Práctica 5 – Clínica de código completa](practica-5/diagnostico.md)
 - Práctica 6 – _pendiente_
 - Práctica 7 – _pendiente_
-- Práctica 8 – _pendiente_
+- [Práctica 8 – Pipeline verde + URL viva](practica-8/evidencia.md)
 - Práctica 9 – _pendiente_
